@@ -1,0 +1,18 @@
+validations:
+  - reason: Invalid
+    message: databaseName must be greater than 8 chars
+    expression: has(object.spec.databaseName) && size(object.spec.databaseName) > 8
+    messageExpression: "'IaaS Policy Validation issue: database name must be greater
+      than 8 characters, but got ' + string(size(object.spec.databaseName))"
+failurePolicy: Fail
+matchConstraints:
+  resourceRules:
+    - apiGroups:
+        - databases.dataservices.vmware.com
+      resources:
+        - postgresclusters
+      operations:
+        - CREATE
+        - UPDATE
+      apiVersions:
+        - v1alpha1

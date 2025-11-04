@@ -1,0 +1,12 @@
+failurePolicy: Fail
+matchConstraints:
+  resourceRules:
+  - apiGroups:   ["databases.dataservices.vmware.com"]
+    apiVersions: ["v1alpha1"]
+    operations:  ["CREATE", "UPDATE"]
+    resources:   ["postgresclusters"]
+validations:
+- expression: "has(object.spec.backupConfig) && has(object.spec.backupConfig.backupRetentionDays) && object.spec.backupConfig.backupRetentionDays == 91"
+  messageExpression: "'backupRetentionDays must be exactly 91, but got ' + string(object.spec.backupConfig.backupRetentionDays)"
+  message: "backupRetentionDays must be exactly 91"
+  reason: Invalid
